@@ -31,8 +31,16 @@ interface ModelsSectionProps {
 
 const MODEL_TABS: readonly { id: ModelTab; label: string; count?: number }[] = [
   { id: "all", label: "Все", count: MODELS.length },
-  { id: "female", label: "Девушки", count: 9 },
-  { id: "male", label: "Мужчины", count: 8 },
+  {
+    id: "female",
+    label: "Девушки",
+    count: MODELS.filter((m) => m.category === "female").length,
+  },
+  {
+    id: "male",
+    label: "Мужчины",
+    count: MODELS.filter((m) => m.category === "male").length,
+  },
   { id: "kids", label: "Дети" },
   { id: "paired", label: "Парные съёмки" },
 ];
@@ -337,7 +345,7 @@ export function ModelsSection({
               </AnimatePresence>
             </m.div>
 
-            {/* Smart 8-of-17 expand button */}
+            {/* Smart 8-of-16 expand button */}
             {showExpandButton && (
               <div className="mt-9 flex justify-center">
                 <LiquidButton
@@ -623,29 +631,39 @@ export function ModelsSection({
                 </div>
 
                 {/* Thumbnails */}
-                <div className="grid grid-cols-4 gap-2 border-t border-line bg-canvas p-2.5">
-                  {lightboxModel.gallery.map((frame, i) => (
-                    <button
-                      key={frame}
-                      type="button"
-                      onClick={() => setLightboxFrameIdx(i)}
-                      aria-label={`Показать кадр ${i + 1}`}
-                      className={`h-20 overflow-hidden rounded-[12px] border-2 transition-all sm:h-24 ${
-                        i === lightboxFrameIdx
-                          ? "border-ink shadow-sm"
-                          : "border-transparent hover:border-accent-deep"
-                      }`}
-                    >
-                      <img
-                        src={frame}
-                        alt={`${lightboxModel.name} миниатюра ${i + 1}`}
-                        width={210}
-                        height={280}
-                        className="h-full w-full object-cover object-top"
-                      />
-                    </button>
-                  ))}
-                </div>
+                {lightboxModel.gallery.length > 1 && (
+                  <div
+                    className={`grid gap-2 border-t border-line bg-canvas p-2.5 ${
+                      lightboxModel.gallery.length === 2
+                        ? "grid-cols-2"
+                        : lightboxModel.gallery.length === 3
+                          ? "grid-cols-3"
+                          : "grid-cols-4"
+                    }`}
+                  >
+                    {lightboxModel.gallery.map((frame, i) => (
+                      <button
+                        key={frame}
+                        type="button"
+                        onClick={() => setLightboxFrameIdx(i)}
+                        aria-label={`Показать кадр ${i + 1}`}
+                        className={`h-20 overflow-hidden rounded-[12px] border-2 transition-all sm:h-24 ${
+                          i === lightboxFrameIdx
+                            ? "border-ink shadow-sm"
+                            : "border-transparent hover:border-accent-deep"
+                        }`}
+                      >
+                        <img
+                          src={frame}
+                          alt={`${lightboxModel.name} миниатюра ${i + 1}`}
+                          width={210}
+                          height={280}
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Right 30%: Parameters & CTA */}

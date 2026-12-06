@@ -1,11 +1,5 @@
 {
   "modelGalleries": {
-    "alexander-lxl": [
-      "/media/models/alexander-lxl.webp",
-      "/media/models/gallery/alexander-lxl-1.webp",
-      "/media/models/gallery/alexander-lxl-2.webp",
-      "/media/models/gallery/alexander-lxl-3.webp"
-    ],
     "anastasia": [
       "/media/models/gallery/anastasia-1.webp",
       "/media/models/gallery/anastasia-2.webp",
@@ -13,14 +7,12 @@
       "/media/models/gallery/anastasia-4.webp"
     ],
     "valeria": [
-      "/media/models/gallery/valeria-1.webp",
       "/media/models/gallery/valeria-2.webp",
       "/media/models/gallery/valeria-3.webp",
       "/media/models/gallery/valeria-4.webp"
     ],
     "elya": [
       "/media/models/gallery/elya-1.webp",
-      "/media/models/gallery/elya-2.webp",
       "/media/models/gallery/elya-3.webp",
       "/media/models/gallery/elya-4.webp"
     ],
@@ -39,8 +31,7 @@
     "irina": [
       "/media/models/gallery/irina-1.webp",
       "/media/models/gallery/irina-2.webp",
-      "/media/models/gallery/irina-3.webp",
-      "/media/models/gallery/irina-4.webp"
+      "/media/models/gallery/irina-3.webp"
     ],
     "evgeniya": [
       "/media/models/gallery/evgeniya-1.webp",
@@ -55,14 +46,12 @@
       "/media/models/gallery/polina-4.webp"
     ],
     "sofiya": [
-      "/media/models/gallery/sofiya-1.webp",
-      "/media/models/gallery/sofiya-2.webp"
+      "/media/models/gallery/sofiya-1.webp"
     ],
     "anton": [
       "/media/models/gallery/anton-1.webp",
       "/media/models/gallery/anton-2.webp",
-      "/media/models/gallery/anton-3.webp",
-      "/media/models/gallery/anton-4.webp"
+      "/media/models/gallery/anton-3.webp"
     ],
     "alexander-ml": [
       "/media/models/gallery/alexander-ml-1.webp",

@@ -158,30 +158,6 @@ async function prepareModels() {
     await toWebp(src, `public/media/models/${id}.webp`, { width: 720, quality: 84 });
   }
 
-  // Clean crop for Alexander L/XL from db/Мужчины-модели (5).jpg (600x800)
-  const alexCardSrc = assertExists("db/Мужчины-модели (5).jpg");
-  ensureDir(path.join(OUT_MEDIA, "models", "gallery"));
-  await sharp(alexCardSrc)
-    .extract({ left: 33, top: 67, width: 144, height: 189 })
-    .resize({ width: 576, height: 756, kernel: "lanczos3" })
-    .sharpen({ sigma: 0.7 })
-    .webp({ quality: 88 })
-    .toFile(path.join(OUT_MEDIA, "models", "alexander-lxl.webp"));
-
-  // Crop his 3 right-column gallery frames too
-  const alexThumbs = [
-    { left: 194, top: 24, width: 82, height: 109, out: "alexander-lxl-1.webp" },
-    { left: 194, top: 141, width: 82, height: 109, out: "alexander-lxl-2.webp" },
-    { left: 194, top: 258, width: 82, height: 109, out: "alexander-lxl-3.webp" },
-  ];
-  for (const t of alexThumbs) {
-    await sharp(alexCardSrc)
-      .extract({ left: t.left, top: t.top, width: t.width, height: t.height })
-      .resize({ width: 492, height: 654, kernel: "lanczos3" })
-      .webp({ quality: 84 })
-      .toFile(path.join(OUT_MEDIA, "models", "gallery", t.out));
-  }
-
   // Build gallery frames (up to 4 frames per adult model from real db/ series)
   const modelGalleryQueries = {
     anastasia: ["Даже на тарифе «каталог»", "Уютная съёмка в домашнем интерьере"],
@@ -202,14 +178,8 @@ async function prepareModels() {
     rodi: ["Модель Рони и Анастасия", "Картины 💸 — Модель Роди"],
   };
 
-  const modelGalleryManifest = {
-    "alexander-lxl": [
-      "/media/models/alexander-lxl.webp",
-      "/media/models/gallery/alexander-lxl-1.webp",
-      "/media/models/gallery/alexander-lxl-2.webp",
-      "/media/models/gallery/alexander-lxl-3.webp",
-    ],
-  };
+  ensureDir(path.join(OUT_MEDIA, "models", "gallery"));
+  const modelGalleryManifest = {};
 
   for (const [id, queries] of Object.entries(modelGalleryQueries)) {
     const picked = [];

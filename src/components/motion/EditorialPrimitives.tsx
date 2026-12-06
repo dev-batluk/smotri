@@ -429,6 +429,14 @@ export function HoverScrubGallery({
       onClickCapture={handleClickCapture}
       className={`group/scrub relative aspect-[3/4] w-full touch-pan-y select-none overflow-hidden rounded-[18px] studio-cyclorama ${className}`}
     >
+      {/* Physical contact shadow behind cutout models */}
+      {isCutout && safeIdx === 0 && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[20%] bottom-2 left-[20%] h-4 rounded-full bg-ink/15 blur-md"
+        />
+      )}
+
       {uniqueImages.map((src, idx) => {
         const isActive = idx === safeIdx;
         const showAsCutout = isCutout && idx === 0;
@@ -458,14 +466,6 @@ export function HoverScrubGallery({
           />
         );
       })}
-
-      {/* Physical contact shadow beneath cutout models */}
-      {isCutout && safeIdx === 0 && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[20%] bottom-2 left-[20%] h-4 rounded-full bg-ink/15 blur-md"
-        />
-      )}
 
       {/* WB/OZON-style frame scrub indicator bars */}
       {uniqueImages.length > 1 && (
