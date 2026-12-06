@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowUpRight, Check, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import {
   m,
   useMotionValue,
@@ -118,38 +118,19 @@ export function HeroSection({
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left 50%: Spacious Boutique Offer */}
           <div className="relative z-20 lg:col-span-6">
-            <div className="liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-medium text-ink">
-              <MapPin className="h-4 w-4 shrink-0 text-ink" strokeWidth={1.5} />
-              <span>Нижний Новгород • Приём товара по РФ (WB, СДЭК, Яндекс)</span>
-            </div>
+            <p className="inline-flex items-center gap-2 text-[14px] font-semibold text-ink-secondary">
+              <MapPin className="h-4 w-4 shrink-0 text-ink" strokeWidth={1.6} />
+              <span>Нижний Новгород • Приём товара по РФ</span>
+            </p>
 
-            <h1 className="mt-5 font-serif text-[clamp(2.55rem,4.8vw,4.6rem)] leading-[0.98] font-semibold tracking-[-0.02em] text-ink">
+            <h1 className="mt-4 font-serif text-[clamp(2.55rem,4.8vw,4.6rem)] leading-[0.98] font-semibold tracking-[-0.02em] text-ink">
               Съёмки под ключ с воронкой продаж от 1 артикула
             </h1>
 
-            <p className="mt-4 max-w-[44ch] text-[17px] leading-[1.55] text-ink-secondary sm:text-[18px]">
+            <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.55] text-ink-secondary sm:text-[18px]">
               Фото и видео для Wildberries, OZON и брендов — от идеи и
               стилизации до ретуши и обзорного ролика.
             </p>
-
-            {/* 3 crisp compact benefit chips */}
-            <ul className="mt-6 flex flex-wrap gap-2.5">
-              {[
-                "Всё включено в тариф",
-                "До 4 рабочих дней",
-                "1-е AI-фото — 0 ₽",
-              ].map((trigger) => (
-                <li
-                  key={trigger}
-                  className="quartz-card inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[14px] font-semibold text-ink sm:px-4 sm:py-2.5 sm:text-[15px]"
-                >
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2} />
-                  </span>
-                  <span>{trigger}</span>
-                </li>
-              ))}
-            </ul>
 
             {/* 2 tactile Liquid Glass / Espresso CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -247,7 +228,7 @@ export function HeroSection({
         </div>
 
         {/* Unified Spatial 4-Card Glass Dock Directly Beneath Hero Grid */}
-        <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {HERO_DIRECTIONS.map((dir, idx) => {
             const isHovered = hoveredCardIdx === idx;
             return (

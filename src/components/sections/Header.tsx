@@ -26,8 +26,27 @@ export function Header({ onJumpToCalculator }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [showHeaderCta, setShowHeaderCta] = useState(false);
 
   const pillTargetId = hoveredId ?? activeId;
+
+  useEffect(() => {
+    const heroEl = document.getElementById("top");
+    if (!heroEl) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setShowHeaderCta(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+        }
+      },
+      { threshold: 0.08 }
+    );
+
+    obs.observe(heroEl);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const sections = NAV_LINKS.map((link) =>
@@ -128,23 +147,41 @@ export function Header({ onJumpToCalculator }: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
-            <a
-              href={STUDIO_CONTACTS.telegramManagerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden min-h-[44px] items-center gap-1.5 rounded-full border border-line bg-surface/85 px-3 text-[14px] font-semibold text-ink transition-colors hover:border-accent-deep hover:bg-accent-soft sm:inline-flex xl:px-4"
+            <m.div
+              layout
+              transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              className="hidden sm:block"
             >
-              <span>{STUDIO_CONTACTS.telegramManagerHandle}</span>
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-            </a>
+              <a
+                href={STUDIO_CONTACTS.telegramManagerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line bg-surface/85 px-3 text-[14px] font-semibold text-ink transition-colors hover:border-accent-deep hover:bg-accent-soft xl:px-4"
+              >
+                <span>{STUDIO_CONTACTS.telegramManagerHandle}</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+              </a>
+            </m.div>
 
-            <LiquidButton
-              onClick={onJumpToCalculator}
-              variant="primary"
-              className="!min-h-[44px] !px-4.5 !py-2 !text-[14px] sm:!px-5"
-            >
-              Рассчитать
-            </LiquidButton>
+            <AnimatePresence initial={false}>
+              {showHeaderCta && (
+                <m.div
+                  key="header-calc-cta"
+                  initial={{ opacity: 0, scale: 0.9, x: 10 }}
+                  animate={{ opacity: 1, scale: 1, x: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, x: 10 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 28 }}
+                >
+                  <LiquidButton
+                    onClick={onJumpToCalculator}
+                    variant="primary"
+                    className="!min-h-[44px] !px-4 !py-2 !text-[14px] sm:!px-5"
+                  >
+                    Рассчитать
+                  </LiquidButton>
+                </m.div>
+              )}
+            </AnimatePresence>
 
             <button
               type="button"
