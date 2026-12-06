@@ -1,0 +1,322 @@
+{
+  "modelGalleries": {
+    "alexander-lxl": [
+      "/media/models/alexander-lxl.webp",
+      "/media/models/gallery/alexander-lxl-1.webp",
+      "/media/models/gallery/alexander-lxl-2.webp",
+      "/media/models/gallery/alexander-lxl-3.webp"
+    ],
+    "anastasia": [
+      "/media/models/gallery/anastasia-1.webp",
+      "/media/models/gallery/anastasia-2.webp",
+      "/media/models/gallery/anastasia-3.webp",
+      "/media/models/gallery/anastasia-4.webp"
+    ],
+    "valeria": [
+      "/media/models/gallery/valeria-1.webp",
+      "/media/models/gallery/valeria-2.webp",
+      "/media/models/gallery/valeria-3.webp",
+      "/media/models/gallery/valeria-4.webp"
+    ],
+    "elya": [
+      "/media/models/gallery/elya-1.webp",
+      "/media/models/gallery/elya-2.webp",
+      "/media/models/gallery/elya-3.webp",
+      "/media/models/gallery/elya-4.webp"
+    ],
+    "sveta": [
+      "/media/models/gallery/sveta-1.webp",
+      "/media/models/gallery/sveta-2.webp",
+      "/media/models/gallery/sveta-3.webp",
+      "/media/models/gallery/sveta-4.webp"
+    ],
+    "regina": [
+      "/media/models/gallery/regina-1.webp",
+      "/media/models/gallery/regina-2.webp",
+      "/media/models/gallery/regina-3.webp",
+      "/media/models/gallery/regina-4.webp"
+    ],
+    "irina": [
+      "/media/models/gallery/irina-1.webp",
+      "/media/models/gallery/irina-2.webp",
+      "/media/models/gallery/irina-3.webp",
+      "/media/models/gallery/irina-4.webp"
+    ],
+    "evgeniya": [
+      "/media/models/gallery/evgeniya-1.webp",
+      "/media/models/gallery/evgeniya-2.webp",
+      "/media/models/gallery/evgeniya-3.webp",
+      "/media/models/gallery/evgeniya-4.webp"
+    ],
+    "polina": [
+      "/media/models/gallery/polina-1.webp",
+      "/media/models/gallery/polina-2.webp",
+      "/media/models/gallery/polina-3.webp",
+      "/media/models/gallery/polina-4.webp"
+    ],
+    "sofiya": [
+      "/media/models/gallery/sofiya-1.webp",
+      "/media/models/gallery/sofiya-2.webp"
+    ],
+    "anton": [
+      "/media/models/gallery/anton-1.webp",
+      "/media/models/gallery/anton-2.webp",
+      "/media/models/gallery/anton-3.webp",
+      "/media/models/gallery/anton-4.webp"
+    ],
+    "alexander-ml": [
+      "/media/models/gallery/alexander-ml-1.webp",
+      "/media/models/gallery/alexander-ml-2.webp",
+      "/media/models/gallery/alexander-ml-3.webp",
+      "/media/models/gallery/alexander-ml-4.webp"
+    ],
+    "rizvan": [
+      "/media/models/gallery/rizvan-1.webp",
+      "/media/models/gallery/rizvan-2.webp",
+      "/media/models/gallery/rizvan-3.webp",
+      "/media/models/gallery/rizvan-4.webp"
+    ],
+    "rustam": [
+      "/media/models/gallery/rustam-1.webp",
+      "/media/models/gallery/rustam-2.webp",
+      "/media/models/gallery/rustam-3.webp",
+      "/media/models/gallery/rustam-4.webp"
+    ],
+    "daniil": [
+      "/media/models/gallery/daniil-1.webp",
+      "/media/models/gallery/daniil-2.webp",
+      "/media/models/gallery/daniil-3.webp",
+      "/media/models/gallery/daniil-4.webp"
+    ],
+    "mikhail": [
+      "/media/models/gallery/mikhail-1.webp",
+      "/media/models/gallery/mikhail-2.webp",
+      "/media/models/gallery/mikhail-3.webp",
+      "/media/models/gallery/mikhail-4.webp"
+    ],
+    "rodi": [
+      "/media/models/gallery/rodi-1.webp",
+      "/media/models/gallery/rodi-2.webp",
+      "/media/models/gallery/rodi-3.webp",
+      "/media/models/gallery/rodi-4.webp"
+    ]
+  },
+  "portfolio": {
+    "cat-home-suits": {
+      "category": "catalog",
+      "frames": [
+        "/media/portfolio/cat-home-suits-1.webp",
+        "/media/portfolio/cat-home-suits-2.webp",
+        "/media/portfolio/cat-home-suits-3.webp",
+        "/media/portfolio/cat-home-suits-4.webp"
+      ]
+    },
+    "cat-white-contrast": {
+      "category": "catalog",
+      "frames": [
+        "/media/portfolio/cat-white-contrast-1.webp",
+        "/media/portfolio/cat-white-contrast-2.webp",
+        "/media/portfolio/cat-white-contrast-3.webp",
+        "/media/portfolio/cat-white-contrast-4.webp"
+      ]
+    },
+    "cat-flare-trousers": {
+      "category": "catalog",
+      "frames": [
+        "/media/portfolio/cat-flare-trousers-1.webp",
+        "/media/portfolio/cat-flare-trousers-2.webp",
+        "/media/portfolio/cat-flare-trousers-3.webp",
+        "/media/portfolio/cat-flare-trousers-4.webp"
+      ]
+    },
+    "cat-editorial-cyclorama": {
+      "category": "catalog",
+      "frames": [
+        "/media/portfolio/cat-editorial-cyclorama-1.webp",
+        "/media/portfolio/cat-editorial-cyclorama-2.webp",
+        "/media/portfolio/cat-editorial-cyclorama-3.webp",
+        "/media/portfolio/cat-editorial-cyclorama-4.webp"
+      ]
+    },
+    "cat-mens-trousers": {
+      "category": "catalog",
+      "frames": [
+        "/media/portfolio/cat-mens-trousers-1.webp",
+        "/media/portfolio/cat-mens-trousers-2.webp",
+        "/media/portfolio/cat-mens-trousers-3.webp",
+        "/media/portfolio/cat-mens-trousers-4.webp"
+      ]
+    },
+    "cat-mens-polo": {
+      "category": "catalog",
+      "frames": [
+        "/media/portfolio/cat-mens-polo-1.webp",
+        "/media/portfolio/cat-mens-polo-2.webp",
+        "/media/portfolio/cat-mens-polo-3.webp",
+        "/media/portfolio/cat-mens-polo-4.webp"
+      ]
+    },
+    "life-panama-street": {
+      "category": "lifestyle",
+      "frames": [
+        "/media/portfolio/life-panama-street-1.webp",
+        "/media/portfolio/life-panama-street-2.webp",
+        "/media/portfolio/life-panama-street-3.webp",
+        "/media/portfolio/life-panama-street-4.webp"
+      ]
+    },
+    "life-cozy-home": {
+      "category": "lifestyle",
+      "frames": [
+        "/media/portfolio/life-cozy-home-1.webp",
+        "/media/portfolio/life-cozy-home-2.webp",
+        "/media/portfolio/life-cozy-home-3.webp",
+        "/media/portfolio/life-cozy-home-4.webp"
+      ]
+    },
+    "life-street-sweatshirt": {
+      "category": "lifestyle",
+      "frames": [
+        "/media/portfolio/life-street-sweatshirt-1.webp",
+        "/media/portfolio/life-street-sweatshirt-2.webp",
+        "/media/portfolio/life-street-sweatshirt-3.webp",
+        "/media/portfolio/life-street-sweatshirt-4.webp"
+      ]
+    },
+    "life-interior-sweatshirt": {
+      "category": "lifestyle",
+      "frames": [
+        "/media/portfolio/life-interior-sweatshirt-1.webp",
+        "/media/portfolio/life-interior-sweatshirt-2.webp",
+        "/media/portfolio/life-interior-sweatshirt-3.webp",
+        "/media/portfolio/life-interior-sweatshirt-4.webp"
+      ]
+    },
+    "life-pinterest-dress": {
+      "category": "lifestyle",
+      "frames": [
+        "/media/portfolio/life-pinterest-dress-1.webp",
+        "/media/portfolio/life-pinterest-dress-2.webp",
+        "/media/portfolio/life-pinterest-dress-3.webp",
+        "/media/portfolio/life-pinterest-dress-4.webp"
+      ]
+    },
+    "life-mens-interior": {
+      "category": "lifestyle",
+      "frames": [
+        "/media/portfolio/life-mens-interior-1.webp",
+        "/media/portfolio/life-mens-interior-2.webp",
+        "/media/portfolio/life-mens-interior-3.webp",
+        "/media/portfolio/life-mens-interior-4.webp"
+      ]
+    },
+    "ls-animal-lingerie": {
+      "category": "lingerie-sport",
+      "frames": [
+        "/media/portfolio/ls-animal-lingerie-1.webp",
+        "/media/portfolio/ls-animal-lingerie-2.webp",
+        "/media/portfolio/ls-animal-lingerie-3.webp",
+        "/media/portfolio/ls-animal-lingerie-4.webp"
+      ]
+    },
+    "ls-lace-lingerie": {
+      "category": "lingerie-sport",
+      "frames": [
+        "/media/portfolio/ls-lace-lingerie-1.webp",
+        "/media/portfolio/ls-lace-lingerie-2.webp",
+        "/media/portfolio/ls-lace-lingerie-3.webp",
+        "/media/portfolio/ls-lace-lingerie-4.webp"
+      ]
+    },
+    "ls-summer-lingerie": {
+      "category": "lingerie-sport",
+      "frames": [
+        "/media/portfolio/ls-summer-lingerie-1.webp",
+        "/media/portfolio/ls-summer-lingerie-2.webp",
+        "/media/portfolio/ls-summer-lingerie-3.webp",
+        "/media/portfolio/ls-summer-lingerie-4.webp"
+      ]
+    },
+    "ls-fitness-polina": {
+      "category": "lingerie-sport",
+      "frames": [
+        "/media/portfolio/ls-fitness-polina-1.webp",
+        "/media/portfolio/ls-fitness-polina-2.webp",
+        "/media/portfolio/ls-fitness-polina-3.webp",
+        "/media/portfolio/ls-fitness-polina-4.webp"
+      ]
+    },
+    "ls-mens-sport-combo": {
+      "category": "lingerie-sport",
+      "frames": [
+        "/media/portfolio/ls-mens-sport-combo-1.webp",
+        "/media/portfolio/ls-mens-sport-combo-2.webp",
+        "/media/portfolio/ls-mens-sport-combo-3.webp",
+        "/media/portfolio/ls-mens-sport-combo-4.webp"
+      ]
+    },
+    "ls-leggings-sculpt": {
+      "category": "lingerie-sport",
+      "frames": [
+        "/media/portfolio/ls-leggings-sculpt-1.webp",
+        "/media/portfolio/ls-leggings-sculpt-2.webp",
+        "/media/portfolio/ls-leggings-sculpt-3.webp",
+        "/media/portfolio/ls-leggings-sculpt-4.webp"
+      ]
+    },
+    "pred-puffy-bags": {
+      "category": "predmetka",
+      "frames": [
+        "/media/portfolio/pred-puffy-bags-1.webp",
+        "/media/portfolio/pred-puffy-bags-2.webp",
+        "/media/portfolio/pred-puffy-bags-3.webp",
+        "/media/portfolio/pred-puffy-bags-4.webp"
+      ]
+    },
+    "pred-mules-shoes": {
+      "category": "predmetka",
+      "frames": [
+        "/media/portfolio/pred-mules-shoes-1.webp",
+        "/media/portfolio/pred-mules-shoes-2.webp",
+        "/media/portfolio/pred-mules-shoes-3.webp",
+        "/media/portfolio/pred-mules-shoes-4.webp"
+      ]
+    },
+    "pred-photochromic-glasses": {
+      "category": "predmetka",
+      "frames": [
+        "/media/portfolio/pred-photochromic-glasses-1.webp",
+        "/media/portfolio/pred-photochromic-glasses-2.webp",
+        "/media/portfolio/pred-photochromic-glasses-3.webp",
+        "/media/portfolio/pred-photochromic-glasses-4.webp"
+      ]
+    },
+    "pred-nail-files": {
+      "category": "predmetka",
+      "frames": [
+        "/media/portfolio/pred-nail-files-1.webp",
+        "/media/portfolio/pred-nail-files-2.webp",
+        "/media/portfolio/pred-nail-files-3.webp",
+        "/media/portfolio/pred-nail-files-4.webp"
+      ]
+    },
+    "pred-steamer": {
+      "category": "predmetka",
+      "frames": [
+        "/media/portfolio/pred-steamer-1.webp",
+        "/media/portfolio/pred-steamer-2.webp",
+        "/media/portfolio/pred-steamer-3.webp",
+        "/media/portfolio/pred-steamer-4.webp"
+      ]
+    },
+    "pred-lamps-interior": {
+      "category": "predmetka",
+      "frames": [
+        "/media/portfolio/pred-lamps-interior-1.webp",
+        "/media/portfolio/pred-lamps-interior-2.webp",
+        "/media/portfolio/pred-lamps-interior-3.webp",
+        "/media/portfolio/pred-lamps-interior-4.webp"
+      ]
+    }
+  }
+}

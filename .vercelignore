@@ -1,0 +1,10 @@
+db/
+hero/
+models/
+portfolio/
+tariffs/
+vids/
+node_modules/
+.next/
+.git/
+scripts/
