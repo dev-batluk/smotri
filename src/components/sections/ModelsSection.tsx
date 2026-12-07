@@ -58,6 +58,7 @@ export function ModelsSection({
   const [lightboxDir, setLightboxDir] = useState<1 | -1>(1);
   const lightboxTouchX = useRef(0);
   const lightboxTouchY = useRef(0);
+  const lightboxTouchActive = useRef(false);
 
   const filteredAdultModels = useMemo(() => {
     if (activeTab === "kids" || activeTab === "paired") return [];
@@ -556,12 +557,22 @@ export function ModelsSection({
               <div className="studio-cyclorama relative flex flex-col justify-between md:col-span-7">
                 <div
                   onTouchStart={(e) => {
+                    if (
+                      e.touches.length !== 1 ||
+                      (e.target as HTMLElement).closest("button")
+                    ) {
+                      lightboxTouchActive.current = false;
+                      return;
+                    }
                     const t = e.touches[0];
                     if (!t) return;
                     lightboxTouchX.current = t.clientX;
                     lightboxTouchY.current = t.clientY;
+                    lightboxTouchActive.current = true;
                   }}
                   onTouchEnd={(e) => {
+                    if (!lightboxTouchActive.current) return;
+                    lightboxTouchActive.current = false;
                     const t = e.changedTouches[0];
                     if (!t || lightboxModel.gallery.length <= 1) return;
                     const dx = t.clientX - lightboxTouchX.current;
@@ -575,6 +586,9 @@ export function ModelsSection({
                           lightboxModel.gallery.length
                       );
                     }
+                  }}
+                  onTouchCancel={() => {
+                    lightboxTouchActive.current = false;
                   }}
                   className="relative flex h-[360px] w-full touch-pan-y items-center justify-center overflow-hidden sm:h-[440px] md:h-[min(64vh,520px)]"
                 >

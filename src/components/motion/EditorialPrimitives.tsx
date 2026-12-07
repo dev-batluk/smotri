@@ -128,10 +128,9 @@ export function SpatialTiltCard({
             : {
                 rotateX: springX,
                 rotateY: springY,
-                transformStyle: "preserve-3d",
               }
         }
-        className={`relative h-full will-change-transform ${className}`}
+        className={`relative h-full ${className}`}
       >
         {children}
 
@@ -326,9 +325,15 @@ export function HoverScrubGallery({
   const [activeIdx, setActiveIdx] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
   const [isTouching, setIsTouching] = useState(false);
+  const [dragX, setDragX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
+  const containerRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
+  const touchStartTime = useRef(0);
+  const touchAxis = useRef<"idle" | "pending" | "x" | "y">("idle");
   const didSwipeRef = useRef(false);
 
   const safeIdx = activeIdx < uniqueImages.length ? activeIdx : 0;
@@ -356,6 +361,7 @@ export function HoverScrubGallery({
   const stepFrame = useCallback(
     (delta: number) => {
       if (uniqueImages.length <= 1) return;
+      setHasInteracted(true);
       setActiveIdx(
         (curr) => (curr + delta + uniqueImages.length) % uniqueImages.length
       );
@@ -365,11 +371,13 @@ export function HoverScrubGallery({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse" || uniqueImages.length <= 1) return;
+    if ((e.target as HTMLElement).closest("button")) return;
     const rect = e.currentTarget.getBoundingClientRect();
     if (rect.width <= 0) return;
     const relX = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
     const nextIdx = Math.floor(relX * uniqueImages.length);
     if (nextIdx !== safeIdx) {
+      setHasInteracted(true);
       setActiveIdx(nextIdx);
     }
   };
@@ -377,10 +385,12 @@ export function HoverScrubGallery({
   const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse") {
       setIsHovering(true);
+      setHasInteracted(true);
     }
   };
 
-  const handlePointerLeave = () => {
+  const handlePointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
     setIsHovering(false);
     if (autoPlayMs === 0) {
       setActiveIdx(0);
@@ -388,27 +398,85 @@ export function HoverScrubGallery({
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length !== 1) return;
+    if ((e.target as HTMLElement).closest("button")) return;
     const touch = e.touches[0];
     if (!touch) return;
     touchStartX.current = touch.clientX;
     touchStartY.current = touch.clientY;
+    touchStartTime.current = Date.now();
+    touchAxis.current = "pending";
     didSwipeRef.current = false;
     setIsTouching(true);
+    setHasInteracted(true);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (
+      touchAxis.current === "idle" ||
+      touchAxis.current === "y" ||
+      e.touches.length !== 1 ||
+      uniqueImages.length <= 1
+    ) {
+      return;
+    }
+    const touch = e.touches[0];
+    if (!touch) return;
+    const dx = touch.clientX - touchStartX.current;
+    const dy = touch.clientY - touchStartY.current;
+
+    if (touchAxis.current === "pending") {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) > Math.abs(dy) * 1.1) {
+        touchAxis.current = "x";
+        setIsDragging(true);
+      } else {
+        touchAxis.current = "y";
+        setDragX(0);
+        setIsDragging(false);
+        return;
+      }
+    }
+
+    const width = containerRef.current?.clientWidth || 320;
+    const atStart = safeIdx === 0 && dx > 0;
+    const atEnd = safeIdx === uniqueImages.length - 1 && dx < 0;
+    const damped = atStart || atEnd ? dx * 0.28 : dx;
+    const clamped = Math.max(-width, Math.min(width, damped));
+    setDragX(clamped);
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    setIsTouching(false);
     const touch = e.changedTouches[0];
-    if (!touch || uniqueImages.length <= 1) return;
-    const dx = touch.clientX - touchStartX.current;
-    const dy = touch.clientY - touchStartY.current;
-    if (Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy) * 1.15) {
-      didSwipeRef.current = true;
-      stepFrame(dx < 0 ? 1 : -1);
-      window.setTimeout(() => {
-        didSwipeRef.current = false;
-      }, 320);
+    if (touch && touchAxis.current === "x" && uniqueImages.length > 1) {
+      const dx = touch.clientX - touchStartX.current;
+      const elapsed = Math.max(1, Date.now() - touchStartTime.current);
+      const velocity = Math.abs(dx) / elapsed;
+      if (Math.abs(dx) >= 34 || (Math.abs(dx) >= 18 && velocity >= 0.35)) {
+        if (dx < 0) {
+          setActiveIdx(Math.min(uniqueImages.length - 1, safeIdx + 1));
+        } else {
+          setActiveIdx(Math.max(0, safeIdx - 1));
+        }
+      }
+      if (Math.abs(dx) >= 12) {
+        didSwipeRef.current = true;
+        window.setTimeout(() => {
+          didSwipeRef.current = false;
+        }, 320);
+      }
     }
+    touchAxis.current = "idle";
+    setDragX(0);
+    setIsDragging(false);
+    setIsTouching(false);
+  };
+
+  const handleTouchCancel = () => {
+    touchAxis.current = "idle";
+    setDragX(0);
+    setIsDragging(false);
+    setIsTouching(false);
   };
 
   const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -419,53 +487,69 @@ export function HoverScrubGallery({
     }
   };
 
+  const trackTransitionClass =
+    isDragging || reduced
+      ? "transition-none"
+      : isHovering
+        ? "transition-transform duration-200 ease-out"
+        : "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]";
+
   return (
     <div
+      ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
       onClickCapture={handleClickCapture}
       className={`group/scrub relative aspect-[3/4] w-full touch-pan-y select-none overflow-hidden rounded-[18px] studio-cyclorama ${className}`}
     >
-      {/* Physical contact shadow behind cutout models */}
-      {isCutout && safeIdx === 0 && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[20%] bottom-2 left-[20%] h-4 rounded-full bg-ink/15 blur-md"
-        />
-      )}
-
-      {uniqueImages.map((src, idx) => {
-        const isActive = idx === safeIdx;
-        const showAsCutout = isCutout && idx === 0;
-        const offsetClass = isActive
-          ? "translate-x-0 opacity-100"
-          : idx < safeIdx
-            ? "-translate-x-3 opacity-0 pointer-events-none"
-            : "translate-x-3 opacity-0 pointer-events-none";
-        return (
-          <img
-            key={src}
-            src={src}
-            alt={`${alt} — кадр ${idx + 1}`}
-            width={720}
-            height={960}
-            loading="lazy"
-            draggable={false}
-            className={`absolute inset-0 h-full w-full transition-all duration-300 ease-out ${
-              showAsCutout
-                ? "object-contain object-bottom pt-4"
-                : "object-cover object-top"
-            } ${offsetClass} ${
-              isActive && autoPlayMs && !isHovering && !isTouching && !reduced
-                ? "scale-[1.03]"
-                : "scale-100"
-            }`}
-          />
-        );
-      })}
+      <div
+        style={{
+          transform: `translate3d(calc(${-safeIdx * 100}% + ${dragX}px), 0, 0)`,
+        }}
+        className={`flex h-full w-full ${trackTransitionClass}`}
+      >
+        {uniqueImages.map((src, idx) => {
+          const isActive = idx === safeIdx;
+          const showAsCutout = isCutout && idx === 0;
+          return (
+            <div
+              key={src}
+              className="relative h-full w-full shrink-0 overflow-hidden"
+            >
+              {/* Physical contact shadow behind cutout models */}
+              {showAsCutout && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-[20%] bottom-2 left-[20%] h-4 rounded-full bg-ink/15 blur-md"
+                />
+              )}
+              <img
+                src={src}
+                alt={`${alt} — кадр ${idx + 1}`}
+                width={720}
+                height={960}
+                loading={hasInteracted ? "eager" : "lazy"}
+                decoding="async"
+                draggable={false}
+                className={`h-full w-full transition-transform duration-300 ease-out ${
+                  showAsCutout
+                    ? "object-contain object-bottom pt-4"
+                    : "object-cover object-top"
+                } ${
+                  isActive && autoPlayMs && !isHovering && !isTouching && !reduced
+                    ? "scale-[1.03]"
+                    : "scale-100"
+                }`}
+              />
+            </div>
+          );
+        })}
+      </div>
 
       {/* WB/OZON-style frame scrub indicator bars */}
       {uniqueImages.length > 1 && (
@@ -495,22 +579,30 @@ export function HoverScrubGallery({
           <button
             type="button"
             aria-label="Предыдущее фото"
+            onTouchStart={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            onTouchEnd={(e) => e.stopPropagation()}
+            onPointerMove={(e) => e.stopPropagation()}
             onClick={(e) => {
               e.stopPropagation();
               stepFrame(-1);
             }}
-            className="liquid-glass absolute top-1/2 left-2.5 z-20 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink sm:hidden active:scale-95"
+            className="liquid-glass absolute top-1/2 left-2.5 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-ink sm:hidden active:scale-95"
           >
             <ChevronLeft className="h-4 w-4" strokeWidth={1.8} />
           </button>
           <button
             type="button"
             aria-label="Следующее фото"
+            onTouchStart={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            onTouchEnd={(e) => e.stopPropagation()}
+            onPointerMove={(e) => e.stopPropagation()}
             onClick={(e) => {
               e.stopPropagation();
               stepFrame(1);
             }}
-            className="liquid-glass absolute top-1/2 right-2.5 z-20 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink sm:hidden active:scale-95"
+            className="liquid-glass absolute top-1/2 right-2.5 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-ink sm:hidden active:scale-95"
           >
             <ChevronRight className="h-4 w-4" strokeWidth={1.8} />
           </button>
